@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DataCenter Tycoon</title>
+<link rel="icon" href="data:," />
+<style>
+  html, body { margin:0; padding:0; height:100%; background:#0b0e14; overflow:hidden; }
+  canvas { display:block; }
+  #loading {
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    color:#cfe3ff; font-family:ui-monospace, Menlo, Consolas, monospace; font-size:15px;
+    background:#0b0e14; z-index:10; pointer-events:none;
+  }
+</style>
+</head>
+<body>
+<div id="loading">Loading DataCenter Tycoon…</div>
+<canvas id="bevy"></canvas>
+<!-- Trunk (trunk serve/build) replaces the data-trunk tags below and serves
+     VERSION next to the game. For a manual wasm-bindgen build the generated
+     dist/index.html written by tools/build-web.sh is used instead. -->
+<link data-trunk rel="copy-file" href="VERSION" />
+<script>
+  // Expose the version string (read at runtime from the VERSION file served
+  // next to the game — never hardcode it) for the Rust menu code.
+  window.__versionStr = null;
+  window.__getVersion = () => window.__versionPromise ??= fetch("VERSION")
+    .then(r => r.ok ? r.text() : "unknown")
+    .then(t => { window.__versionStr = (t.trim() || "unknown"); return window.__versionStr; })
+    .catch(() => { window.__versionStr = "unknown"; return "unknown"; });
+  window.__getVersion();
+</script>
+<link data-trunk rel="rust" data-wasm-opt="z" data-bin="datacenter-tycoon" href="Cargo.toml" />
+</body>
+</html>

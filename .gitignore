@@ -1,2 +1,5 @@
+/target/
+/dist/
+.cargo-tmp/
 __pycache__/
 *.pyc

@@ -5,6 +5,10 @@ Versions follow the scheme in [VERSIONING.md](VERSIONING.md):
 bug fixes and minor updates add `0.01`, major updates add `0.1`.
 Versions are never skipped, decreased, or overwritten.
 
+## Version 0.02v — 2026-12-11
+- **Category:** Bug fix
+- **Changes:** Clean rebuild: fixed native winit platform error, Bevy B0001 query-conflict panics (player/ghost/rack transforms), HUD/menu despawn; verified end-to-end in browser (?autotest: rack->blade->power->income $3/s elec $0.12/s)
+
 ## Version 0.01v — 2026-12-11
 - **Category:** Initial release
 - **New features:**

@@ -1,0 +1,59 @@
+[package]
+name = "datacenter-tycoon"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+description = "DataCenter Tycoon — first-person 3D garage datacenter builder (Rust + Bevy + WebAssembly)"
+
+[[bin]]
+name = "datacenter-tycoon"
+path = "src/main.rs"
+
+[dependencies]
+bevy = { version = "0.16", default-features = false, features = [
+    "std",
+    "bevy_asset",
+    "bevy_color",
+    "bevy_core_pipeline",
+    "bevy_input_focus",
+    "bevy_log",
+    "bevy_pbr",
+    "bevy_render",
+    "bevy_scene",
+    "bevy_sprite",
+    "bevy_state",
+    "bevy_text",
+    "bevy_ui",
+    "bevy_window",
+    "bevy_winit",
+    "default_font",
+    "png",
+    "webgl2",
+] }
+
+# Native desktop needs a winit backend (X11 / Wayland). Without these the
+# native build fails with "The platform you're compiling for is not
+# supported by winit" — this was the bug in the first build.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+bevy = { version = "0.16", features = ["x11", "wayland"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+bevy = { version = "0.16", features = ["webgl2"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlCanvasElement", "CssStyleDeclaration"] }
+
+[profile.dev]
+opt-level = 1
+debug = false
+incremental = false
+
+[profile.release]
+opt-level = 2
+# Thin (not fat/program) LTO: fat LTO took 10+ min for the final crate here;
+# thin keeps most of the size/perf win and builds in ~1-2 min.
+lto = "thin"
+codegen-units = 16
+panic = "abort"
+debug = false
